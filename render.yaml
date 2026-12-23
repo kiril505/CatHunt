@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: cathunt-server
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: TIME_ZONE
+        value: Europe/Kyiv
+      - key: OPEN_HOUR
+        value: "0"
+      - key: CLOSE_HOUR
+        value: "24"
